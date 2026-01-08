@@ -1,55 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+
+- Version change: null → 1.0.0
+- List of modified principles:
+  - [NEW] I. Spec-Driven Governance
+  - [NEW] II. Agentic Delegation
+  - [NEW] III. Skill-Integrated Execution
+  - [NEW] IV. Asynchronous Backend & Neon Integrity
+  - [NEW] V. Modern Frontend & UX Excellence
+- Added sections:
+  - Security & Data Sovereignty
+  - Development Workflow
+- Templates requiring updates (✅ updated):
+  - .specify/memory/constitution.md (✅ updated)
+- Follow-up TODOs:
+  - Ensure all agents (Orchestrator, backend-architect, etc.) are aware of their specific roles.
+-->
+
+# hack-2-web Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Governance
+Every feature implementation MUST begin with a verified Markdown specification in the `/specs/` directory. No code shall be written without an approved spec and an accompanying implementation plan. Documenting intent before execution is the foundational rule of this project.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Agentic Delegation
+Development tasks are systematically distributed among specialized sub-agents to ensure domain expertise:
+- **Orchestrator**: Manages high-level planning, sequencing, and cross-domain coordination.
+- **Backend Architect**: Owns FastAPI server logic, data modeling, and performance.
+- **Frontend Artisan**: Crafts high-fidelity UI/UX using Next.js and Shadcn.
+- **Sync Sentinel**: Ensures 100% synchronization and type safety between backend models and frontend types.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Skill-Integrated Execution
+Agents MUST consult and adhere to the protocol definitions stored in the `.claudeskills/` folder before executing tasks involving:
+- **Type-Sync**: Cross-stack schema matching.
+- **Auth-Sentinel**: JWT security and row-level isolation.
+- **Optimistic-UI**: Zero-perceived latency interactions.
+- **Shadcn-Artisan**: UI component accessibility and design standards.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Asynchronous Backend & Neon Integrity
+The backend MUST utilize FastAPI and SQLModel with Neon DB connection pooling. All database operations MUST be `async`. Every data query MUST explicitly filter by `user_id` to ensure strict multi-tenant isolation; any failure to do so is a critical security breach.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Modern Frontend & UX Excellence
+The frontend MUST leverage the Next.js 15 App Router architecture. Functional requirements must favor Server Components by default, reserving Client Components for client-side interactivity. Optimistic-UI patterns MUST be used for Add, Toggle, and Delete actions to maximize perceived speed.
 
-### [PRINCIPLE_6_NAME]
+## Security & Data Sovereignty
+The system operates on a zero-trust model. User identity is derived exclusively from JWT tokens validated via the `Auth-Sentinel` skill. Row-Level Security (RLS) policies MUST be enforced at the database layer to act as the final gatekeeper for data privacy.
 
-
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Test-Driven Development (TDD) is required for core backend logic. The `Type-Sync` protocol must be triggered after any schema change to maintain frontend stability. Every Pull Request must pass `tsc --noEmit` and all backend health checks before consideration.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all individual development preferences. Amendments to these principles require a documented proposal and a MINOR version bump. Compliance review is mandatory at every spec and plan checkpoint.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## FOLDER ISOLATION PROTOCOL
+- All UI logic, Next.js routing, and Tailwind styling are restricted to `/frontend`.
+- All API routes, Pydantic models, and DB logic are restricted to `/backend`.
+- If an agent needs to share data types, it must use the `Sync Sentinel` to bridge the gap; it must NOT manually copy files between folders.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31

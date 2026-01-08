@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] I. Spec-Driven Governance (Spec verified in /specs/)
+- [ ] II. Agentic Delegation (Tasks assigned to correct agent)
+- [ ] III. Skill-Integrated Execution (Relevant protocols checked)
+- [ ] IV. Asynchronous Backend & Neon Integrity (Async/RLS confirmed)
+- [ ] V. Modern Frontend & UX Excellence (Next.js 15/Shadcn/Optimistic)
 
 ## Project Structure
 

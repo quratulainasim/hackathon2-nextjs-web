@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TaskFlow AI API",
+    "version": "1.0.0",
+    "description": "Secure, user-isolated Task Management API"
+  },
+  "paths": {
+    "/api/tasks": {
+      "get": {
+        "summary": "List user tasks",
+        "security": [{"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "List of tasks for the authenticated user"
+          },
+          "401": {"description": "Unauthorized"}
+        }
+      },
+      "post": {
+        "summary": "Create a task",
+        "security": [{"BearerAuth": []}],
+        "responses": {
+          "201": {"description": "Task created"},
+          "400": {"description": "Invalid input"}
+        }
+      }
+    },
+    "/api/tasks/{id}": {
+      "patch": {
+        "summary": "Update task status",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {"description": "Task updated"},
+          "404": {"description": "Task not found"}
+        }
+      },
+      "delete": {
+        "summary": "Delete a task",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "204": {"description": "Task deleted"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
